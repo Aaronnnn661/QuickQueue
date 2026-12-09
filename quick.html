@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickQueue System</title>
+  <link rel="stylesheet" href="quick.css" />
+</head>
+<body>
+  <header>
+    <h1>QuickQueue</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#form-sec">Get Ticket</a>
+      <a href="#records">Records</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <h2>Aaron Service Queuing</h2>
+      <p>Get your digital queue number on QuickQueue.</p>
+      <div class="stats">
+        <span>Waiting: <strong id="c-wait">0</strong></span>
+        <span>Serving: <strong id="c-serv">0</strong></span>
+        <span>Done: <strong id="c-done">0</strong></span>
+      </div>
+    </section>
+
+    <section id="services" class="card">
+      <h2>Services</h2>
+      <div id="service-list" class="grid"></div>
+    </section>
+
+    <section id="form-sec" class="card">
+      <h2>Request Queue Ticket</h2>
+      <form id="q-form" novalidate>
+        <label for="srv">Service *</label>
+        <select id="srv" required><option value="">Select service</option></select>
+
+        <label for="name">Full Name *</label>
+        <input id="name" type="text" placeholder="Juan Dela Cruz" required />
+
+        <label for="uid">Student / ID Number *</label>
+        <input id="uid" type="text" placeholder="280004" required />
+
+        <p id="err" class="error"></p>
+        <button type="submit">Get Queue Number</button>
+      </form>
+    </section>
+
+    <section id="confirm" class="card hidden">
+      <h2>Ticket Confirmation</h2>
+      <p id="confirm-text"></p>
+    </section>
+
+    <section id="records" class="card">
+      <h2>Queue Records</h2>
+      <div class="row">
+        <input id="search" type="search" placeholder="Search ticket, name, or ID..." />
+        <select id="filter">
+          <option value="ALL">All Status</option>
+          <option value="Waiting">Waiting</option>
+          <option value="Serving">Serving</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <p id="msg" class="info hidden"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Queue #</th><th>Service</th><th>Client</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="hidden">No records found.</p>
+    </section>
+
+    <section id="help" class="card">
+      <h2>About & Help</h2>
+      <p>Select a service, fill out your name and ID, and generate a ticket. Manage statuses in Queue Records. Data persists in your browser via <code>localStorage</code>.</p>
+    </section>
+  </main>
+
+  <script src="quick.js"></script>
+</body>
+</html>
